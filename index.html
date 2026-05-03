@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>World Countries</title>
+  <h3>About This Quiz</h3>
+<p>
+The World Countries Quiz is an interactive learning tool designed to help users explore and understand different countries around the world. This quiz allows you to test your knowledge of geography, including country names, locations, and basic facts. Whether you are a student, a traveler, or simply someone who enjoys learning new things, this quiz provides a fun and engaging way to improve your global awareness.
+</p>
+
+<p>
+Each question is carefully designed to challenge your memory and help you recognize countries more easily. By playing regularly, users can develop a better understanding of continents, regions, and cultural diversity. The quiz is simple to use and accessible on both desktop and mobile devices, making it convenient for anyone to learn anytime and anywhere.
+</p>
+
+<h3>Why Learn Geography?</h3>
+<p>
+Geography is an important subject that helps us understand the world we live in. It teaches us about different countries, cultures, environments, and how people interact with their surroundings. By learning geography, we become more aware of global issues, travel destinations, and cultural differences.
+</p>
+
+<p>
+Understanding geography also improves critical thinking and helps us make sense of news, climate changes, and international events. It builds a stronger connection to the world and encourages curiosity about places beyond our own country. This quiz aims to make learning geography enjoyable by combining education with interactive gameplay, helping users stay engaged while gaining valuable knowledge.
+</p>
+<h3>Top 10 Largest Countries in the World</h3>
+<p>
+Here are the largest countries in the world by total land area:
+</p>
+
+<ol>
+  <li>Russia</li>
+  <li>Canada</li>
+  <li>United States</li>
+  <li>China</li>
+  <li>Brazil</li>
+  <li>Australia</li>
+  <li>India</li>
+  <li>Argentina</li>
+  <li>Kazakhstan</li>
+  <li>Algeria</li>
+</ol>
+
+<p>
+These countries cover a large portion of the Earth's land surface and are known for their diverse landscapes, climates, and cultures.
+</p>
+<h3>Fun Geography Facts</h3>
+
+<ul>
+  <li>Russia is so large that it spans 11 time zones.</li>
+  <li>Canada has the longest coastline in the world.</li>
+  <li>Africa is the only continent located in all four hemispheres.</li>
+  <li>The Amazon Rainforest produces about 20% of the world's oxygen.</li>
+  <li>Mount Everest is the highest point on Earth above sea level.</li>
+  <li>The Pacific Ocean is the largest ocean on Earth.</li>
+  <li>Vatican City is the smallest country in the world.</li>
+  <li>Indonesia is made up of more than 17,000 islands.</li>
+</ul>
+
+<p>
+Learning geography helps us better understand our planet, from natural wonders to cultural diversity. Keep exploring and testing your knowledge!
+</p>
+  <style>
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: linear-gradient(135deg, #1e3c72, #2a5298); min-height: 100vh; padding: 40px; color: white; text-align: center; }
+    h1 { margin-bottom: 30px; font-size: 2.5rem; letter-spacing: 1px; }
+    #country-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 900px; margin: auto; }
+    
+    .country-card { 
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); 
+      padding: 20px; border-radius: 15px; cursor: pointer; transition: 0.3s ease; 
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3); 
+    }
+    .country-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.25); }
+
+    /* Modal */
+    #modal { 
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); 
+      justify-content: center; align-items: center; z-index: 1000;
+    }
+    .modal-box { 
+      background: white; color: #333; padding: 30px; width: 90%; max-width: 600px; 
+      border-radius: 20px; position: relative; text-align: left;
+    }
+    .close-btn { position: absolute; top: 15px; right: 20px; border: none; background: none; font-size: 24px; cursor: pointer; }
+    
+    .tabs { margin: 20px 0; display: flex; gap: 10px; }
+    .tabs button { 
+      padding: 8px 20px; border-radius: 20px; border: none; 
+      background: #2a5298; color: white; cursor: pointer; 
+    }
+    
+    #booking-section { 
+      margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px; text-align: center; 
+    }
+    #hotel-link {
+      background: #003580; color: white; padding: 12px 25px; 
+      text-decoration: none; border-radius: 5px; font-weight: bold; 
+      display: inline-block; transition: 0.3s;
+    }
+    #hotel-link:hover { background: #00224f; transform: scale(1.05); }
+  </style>
+</head>
+
+<body>
+<input 
+  type="text" 
+  id="search" 
+  placeholder="Search country..." 
+  onkeyup="searchCountry()" 
+  style="padding:10px; width:80%; max-width:400px; border-radius:10px; border:none; margin-bottom:20px;"
+>
+<button onclick="startQuiz()" style="margin:20px; padding:10px 20px; border:none; border-radius:10px;">
+   Play Country Quiz
+</button>
+<h1>World Countries</h1>
+<div id="country-list"></div>
+
+<div id="modal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal()">×</button>
+
+    <h2 id="modalTitle" style="margin-bottom: 5px;"></h2>
+    <p id="modalCapital" style="color: #666; margin-bottom: 20px;"></p>
+
+    <div class="tabs">
+      <button onclick="showFacts()">Facts</button>
+      <button onclick="showHistory()">History</button>
+      <button onclick="showMap()">Map</button> 
+    </div>
+
+    <div id="modalContent" style="min-height: 200px; line-height: 1.6;"></div>
+
+    <!-- Affiliate Section -->
+    <div id="booking-section" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px; text-align: center;">
+      <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Planning a visit?</p>
+      <a id="hotel-link" 
+    
+         target="_blank" 
+         style="background: #003580; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; transition: 0.3s;">
+        Book a hotel in <span id="btn-country-name"></span> & earn rewards!
+      </a>
+
+    </div>
+  </div>
+</div>
+<!-- Footer -->
+<div style="margin-top:40px; padding:20px; font-size:14px; opacity:0.8;">
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="contact.html">Contact</a>
+</div>
+
+</body>
+<!-- Bonus button after quiz/share -->
+ 
+
+<button onclick="shareScore()" style="
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff5a5f;
+  color:white;
+  cursor:pointer;
+  margin-top:10px;">
+   Share Score
+</button>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+
+  p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  h3 {
+    margin-top: 30px;
+  }
+</style>
+<script>
+
+// Paste your full "countries" array here
+const countries = [
+ {
+    name: "Philippines",
+    capital: "Manila",
+    facts: ["7000+ islands", "Colonized by Spain", "Official languages: Filipino & English"],
+    history: "The Philippines was first inhabited around 30,000–50,000 years ago by early humans who migrated from mainland Asia. Over millennia, these early settlers formed various communities and kingdoms, like the Kingdom of Tondo and the Sultanate of Sulu. These societies developed rich traditions, trade networks, and local governance long before European colonization.",
+    map: "https://www.google.com/maps?q=13.41,122.56&output=embed"
+  },
+  {
+    name: "Japan",
+    capital: "Tokyo",
+    facts: ["6800+ islands", "High life expectancy", "Advanced technology"],
+    history: "Japan's earliest known inhabitants were the Jomon people around 14,000 BCE, followed by the Yayoi people around 300 BCE. These early societies evolved into clans and eventually the Yamato state, laying the foundation for the Japanese nation.",
+    map: "https://www.google.com/maps?q=36.2048,138.2529&output=embed"
+  },
+  {
+    name: "South Korea",
+    capital: "Seoul",
+    facts: ["Advanced technology", "K-pop & K-drama", "Population over 51 million", "Highly urbanized"],
+    history: "The Korean Peninsula was inhabited by humans for tens of thousands of years, with early agricultural communities appearing around 1000 BCE. Ancient Korean kingdoms such as Gojoseon, Goguryeo, Baekje, and Silla gradually unified regions of Korea, developing distinct culture, language, and governance.",
+    map: "https://www.google.com/maps?q=36.5,127.5&output=embed"
+  },
+  {
+    name: "United States",
+    capital: "Washington, D.C.",
+    facts: ["50 states", "Declared independence in 1776", "Federal republic"],
+    history: "Long before European settlers arrived, the land that became the United States was inhabited by diverse Indigenous peoples for over 15,000 years, including the Clovis culture and later nations like the Iroquois, Cherokee, and Navajo. These civilizations had their own societies, governance, and trade systems long before the arrival of explorers and colonizers.",
+    map: "https://www.google.com/maps?q=37.0902,-95.7129&output=embed"
+  },
+  {
+    name: "India",
+    capital: "New Delhi",
+    facts: ["7th largest country", "Population over 1.4 billion", "Diverse languages and religions"],
+    history: "India’s history stretches back to the Indus Valley Civilization (circa 3300–1300 BCE), one of the world’s earliest urban cultures. Over time, Vedic societies, Maurya and Gupta empires, and regional kingdoms developed, establishing the foundation of Indian culture, language, religion, and political organization that evolved over thousands of years.",
+    map: "https://www.google.com/maps?q=20.5937,78.9629&output=embed"
+  },
+  {
+    name: "North Korea",
+    capital: "Pyongyang",
+    facts: ["Officially called the Democratic People's Republic of Korea (DPRK)", "Located on the northern part of the Korean peninsula, Population over 25 million", "Highly centralized government"],
+    history: "The Korean Peninsula has been inhabited for thousands of years. The ancient kingdom of Gojoseon (circa 2333 BCE, according to legend) was the first Korean state. Over centuries, northern regions became part of kingdoms like Goguryeo. Pyongyang has been a major city and capital in northern Korea for centuries, long before modern North Korea was established in 1948.",
+    map: "https://www.google.com/maps?q=40.3399,127.5101&output=embed"
+  },
+  {
+    name: "Taiwan",
+    capital: "Taipei",
+    facts: ["Taiwan is an island", "Taiwan is known for technology and night markets", "Bubble tea (Boba) was created in Taiwan", "Mountains cover most of the island", "Taiwan is often ranked as one of the safest places in the world"],
+    history: "In the 1600s, the Netherlands ruled southern Taiwan and built Fort Zeelandia as a trading base. Spain controlled northern Taiwan from 1626–1642 but was later forced out by the Dutch. Taiwan became part of the Qing dynasty, then Japan ruled it from 1895–1945. After 1949, Taiwan developed into a modern democratic society.",
+    map: "https://www.google.com/maps?q=23.6978,120.9605&output=embed"
+  },
+  {
+    name: "Canada",
+    capital: "Ottawa",
+    facts: ["Canada is the 2nd largest country on Earth", "Canada has the longest coastline in the world", "Canada has more lakes than any other country in the world", "The CN Tower in Toronto was once the tallest free-standing structure in the world", "Canada has amazing wildlife"],
+    history: "In the 1600s–1700s, both France and the United Kingdom built colonies in Canada. After the Seven Years' War, Britain defeated France and took control of most of Canada in 1763. On July 1, 1867, Canada officially became a self-governing country through the Canadian Confederation. In the late 1800s, Canada built the Canadian Pacific Railway. One famous battle was the Battle of Vimy Ridge, where Canadian soldiers captured a heavily defended German position. Many historians say this moment helped build Canada’s national identity.",
+    map: "https://www.google.com/maps?q=56.1304,-106.3468&output=embed"
+  },
+  {
+    name: "Germany",
+    capital: "Berlin",
+    facts: ["Most populous country in the EU", "Autobahn has sections with no speed limit", "Famous for beer and Oktoberfest", "Leader in engineering and automotive industries", "The Black Forest inspired many fairy tales"],
+    history: "Germany was formed in 1871 as the German Empire. It played major roles in both World Wars. After World War II, Germany was divided into East and West, later reunified in 1990. Today, Germany is a democratic country and a global economic leader.",
+    map: "https://www.google.com/maps?q=51.1657,10.4515&output=embed"
+  },
+  {
+    name: "Brazil",
+    capital: "Brasília",
+    facts: ["Largest country in South America", "Amazon Rainforest is mostly in Brazil", "Famous for Carnival and samba music", "Portuguese is the official language", "Most diverse ecosystems in the world"],
+    history: "Brazil was a Portuguese colony from 1500 until independence in 1822. Became a republic in 1889. Today it is the largest economy in South America.",
+    map: "https://www.google.com/maps?q=-14.2350,-51.9253&output=embed"
+  },
+  {
+    name: "Australia",
+    capital: "Canberra",
+    facts: ["Smallest continent but a large country", "Great Barrier Reef is the largest coral reef system", "Home to unique wildlife like kangaroos and koalas", "English is the official language", "More sheep than people"],
+    history: "Australia was inhabited by Aboriginal peoples for tens of thousands of years. British colonization began in 1788. Australia became a federation in 1901 and is now a democratic country and part of the Commonwealth.",
+    map: "https://www.google.com/maps?q=-25.2744,133.7751&output=embed"
+  },
+  {
+    name: "Egypt",
+    capital: "Cairo",
+    facts: ["Home to the Great Pyramids of Giza", "Nile River is the longest river in the world", "Hieroglyphics was the ancient Egyptian writing system", "Egyptian civilization dates back over 5,000 years", "Connects Africa and the Middle East"],
+    history: "Ancient Egypt was one of the earliest civilizations. Egypt was later conquered by Greeks, Romans, and Arabs. It became part of the Ottoman Empire and gained independence in 1922. Today, Egypt is a republic with a rich cultural heritage.",
+    map: "https://www.google.com/maps?q=26.8206,30.8025&output=embed"
+  },
+  {
+    name: "United Kingdom",
+    capital: "London",
+    facts: ["Made up of England, Scotland, Wales, and Northern Ireland", "Big Ben is iconic", "Queen’s residence is Buckingham Palace", "English is official language", "Influenced world politics, culture, and language"],
+    history: "The UK was formed in 1707 (England and Scotland), and later Northern Ireland joined. The British Empire became the largest empire in history. After World War II, the empire declined, but the UK remains a major global power.",
+    map: "https://www.google.com/maps?q=55.3781,-3.4360&output=embed"
+  },
+  {
+    name: "Italy",
+    capital: "Rome",
+    facts: ["Famous for pizza, pasta, and Renaissance art", "Rome has the Colosseum", "Most UNESCO World Heritage Sites", "Vatican City is inside Rome", "Beautiful coastlines like Amalfi and Cinque Terre"],
+    history: "Italy was home to the Roman Empire. Later, it was divided into city-states. Italy unified as a kingdom in 1861. Became a republic in 1946 and is now a democratic country with a rich cultural heritage.",
+    map: "https://www.google.com/maps?q=41.8719,12.5674&output=embed"
+  },
+  {
+    name: "Russia",
+    capital: "Moscow",
+    facts: ["Largest country in the world", "Spans 11 time zones", "Moscow has Red Square and Kremlin", "Vast natural resources including oil and gas", "Lake Baikal is the deepest lake in the world"],
+    history: "Russia began as the Kievan Rus and became the Russian Empire. The 1917 Russian Revolution led to the Soviet Union, which existed until 1991. Russia is now a federation and the largest country by land area in the world.",
+    map: "https://www.google.com/maps?q=61.5240,105.3188&output=embed"
+  },
+  {
+    name: "Mexico",
+    capital: "Mexico City",
+    facts: ["Famous for tacos, tequila, and mariachi music", "Ancient civilizations like the Aztecs and Mayans", "Spanish is official language", "Chichen Itza is a New Seven Wonders site", "Has deserts, mountains, and beaches"],
+    history: "Mexico was home to advanced civilizations like the Aztecs and Mayans. Spain colonized Mexico in the 16th century. Mexico gained independence in 1821 and became a republic. Today it is a vibrant country with rich cultural heritage.",
+    map: "https://www.google.com/maps?q=23.6345,-102.5528&output=embed"
+  },
+  {
+    name: "France",
+    capital: "Paris",
+    facts: ["Known for art, fashion, and cuisine", "Eiffel Tower is famous", "French is spoken worldwide", "Largest country in the EU", "Louvre Museum is the largest art museum"],
+    history: "France has a long history, from the Gauls and Roman Empire to the Kingdom of France. The French Revolution in 1789 overthrew the monarchy and led to a republic. France became a world power in the 17th and 18th centuries, and played major roles in both World Wars. Today, France is a democratic country and a leader in culture and science.",
+    map: "https://www.google.com/maps?q=46.2276,2.2137&output=embed"
+  },
+  {
+  name: "China",
+  capital: "Beijing",
+  facts: ["Most populous country in the world", "Great Wall of China", "One of the world's oldest civilizations"],
+  history: "China's civilization dates back more than 4,000 years with early dynasties such as the Xia, Shang, and Zhou. Over centuries, powerful dynasties like the Han, Tang, and Ming expanded Chinese culture, science, and trade. In 1949, the People's Republic of China was established.",
+  map: "https://www.google.com/maps?q=35.8617,104.1954&output=embed"
+},
+{
+  name: "Spain",
+  capital: "Madrid",
+  facts: ["Famous for flamenco music and dance", "Home of the Sagrada Familia", "Spanish is spoken in many countries"],
+  history: "Spain was once part of the Roman Empire and later ruled by Muslim kingdoms. In 1492, Spain completed the Reconquista and began building a global empire. Spain later transitioned into a constitutional monarchy and modern democratic state.",
+  map: "https://www.google.com/maps?q=40.4637,-3.7492&output=embed"
+},
+{
+  name: "Argentina",
+  capital: "Buenos Aires",
+  facts: ["Second largest country in South America", "Famous for tango dance", "Home of Iguazu Falls"],
+  history: "Argentina was originally inhabited by indigenous peoples. Spain colonized the region in the 16th century. Argentina gained independence in 1816 and later became one of the largest economies in South America.",
+  map: "https://www.google.com/maps?q=-38.4161,-63.6167&output=embed"
+},
+{
+  name: "Saudi Arabia",
+  capital: "Riyadh",
+  facts: ["Largest country in the Middle East", "Home to Mecca and Medina", "Major global oil producer"],
+  history: "The Arabian Peninsula has been home to ancient tribes and trade routes. In the 7th century, Islam began in Mecca. The modern Kingdom of Saudi Arabia was founded in 1932 by King Abdulaziz Ibn Saud.",
+  map: "https://www.google.com/maps?q=23.8859,45.0792&output=embed"
+},
+{
+  name: "Turkey",
+  capital: "Ankara",
+  facts: ["Located between Europe and Asia", "Home to Hagia Sophia", "Rich Ottoman history"],
+  history: "Turkey's land was once part of ancient civilizations like the Hittites, Greeks, and Romans. Later it became the center of the Ottoman Empire. In 1923, Mustafa Kemal Atatürk founded the modern Republic of Turkey.",
+  map: "https://www.google.com/maps?q=38.9637,35.2433&output=embed"
+},
+{
+  name: "Indonesia",
+  capital: "Jakarta",
+  facts: ["Largest archipelago country", "More than 17,000 islands", "Home to Komodo dragons"],
+  history: "Indonesia was home to ancient kingdoms like Srivijaya and Majapahit. European powers later colonized the islands, mainly the Dutch. Indonesia declared independence in 1945 and is now the largest country in Southeast Asia.",
+  map: "https://www.google.com/maps?q=-0.7893,113.9213&output=embed"
+},
+{
+  name: "Thailand",
+  capital: "Bangkok",
+  facts: ["Known as the Land of Smiles", "Famous for temples and beaches", "Never colonized by Europeans"],
+  history: "Thailand was historically known as Siam. Powerful kingdoms such as Sukhothai and Ayutthaya shaped Thai culture and governance. In 1932, Thailand transitioned from an absolute monarchy to a constitutional monarchy.",
+  map: "https://www.google.com/maps?q=15.8700,100.9925&output=embed"
+},
+{
+  name: "Vietnam",
+  capital: "Hanoi",
+  facts: ["Famous for pho and Vietnamese coffee", "Long coastline along the South China Sea", "Rich cultural traditions"],
+  history: "Vietnam has a long history influenced by Chinese rule for centuries. Vietnam later became part of French Indochina. After the Vietnam War ended in 1975, the country was unified as the Socialist Republic of Vietnam.",
+  map: "https://www.google.com/maps?q=14.0583,108.2772&output=embed"
+},
+{
+  name: "South Africa",
+  capital: "Pretoria",
+  facts: ["Three capital cities", "Home to famous wildlife", "Nelson Mandela was its first Black president"],
+  history: "South Africa was inhabited by indigenous peoples such as the Khoisan and Bantu groups. European colonization began in the 1600s. The country experienced apartheid until 1994, when Nelson Mandela became president and democracy was established.",
+  map: "https://www.google.com/maps?q=-30.5595,22.9375&output=embed"
+},
+{
+  name: "New Zealand",
+  capital: "Wellington",
+  facts: ["Two main islands", "Famous for Maori culture", "Known for beautiful landscapes"],
+  history: "New Zealand was first settled by the Maori people around the 13th century. In 1840, the Treaty of Waitangi established British rule. Today, New Zealand is an independent democratic country known for its natural beauty.",
+  map: "https://www.google.com/maps?q=-40.9006,174.8860&output=embed"
+},
+{
+  name: "Greece",
+  capital: "Athens",
+  facts: ["Birthplace of democracy", "Home of the Olympic Games", "Thousands of beautiful islands"],
+  history: "Ancient Greece was one of the most influential civilizations in history. Greek city-states like Athens and Sparta developed philosophy, science, and democracy. Greece later became part of the Roman and Byzantine Empires before gaining independence from the Ottoman Empire in 1830.",
+  map: "https://www.google.com/maps?q=39.0742,21.8243&output=embed"
+},
+{
+  name: "Norway",
+  capital: "Oslo",
+  facts: ["Famous for fjords", "High quality of life", "Northern Lights can be seen here"],
+  history: "Norway was home to the Vikings from around the 8th to 11th centuries. Later it entered unions with Denmark and Sweden. Norway became an independent kingdom in 1905 and is now one of the wealthiest and most developed countries in the world.",
+  map: "https://www.google.com/maps?q=60.4720,8.4689&output=embed"
+},
+{
+  name: "Chile",
+  capital: "Santiago",
+  facts: ["Longest north-south country in the world", "Home to the Atacama Desert", "Andes Mountains run along its border"],
+  history: "Chile was inhabited by indigenous peoples such as the Mapuche. Spain colonized the region in the 1500s. Chile gained independence in 1818 and developed into one of South America's most stable democracies.",
+  map: "https://www.google.com/maps?q=-35.6751,-71.5430&output=embed"
+},
+{
+  name: "Netherlands",
+  capital: "Amsterdam",
+  facts: ["Known for windmills and tulips", "Much of the land is below sea level", "Famous for cycling culture"],
+  history: "The Netherlands was a major sea power during the 17th century, known as the Dutch Golden Age. It established trade networks around the world and founded colonies. Today it is a constitutional monarchy and a highly developed country.",
+  map: "https://www.google.com/maps?q=52.1326,5.2913&output=embed"
+},
+{
+  name: "Sweden",
+  capital: "Stockholm",
+  facts: ["Known for IKEA and Volvo", "Large forests and lakes", "High quality of life"],
+  history: "Sweden was once a powerful kingdom in Northern Europe during the 17th century. It later became a neutral country and avoided both World Wars. Today Sweden is known for innovation, welfare programs, and strong democratic institutions.",
+  map: "https://www.google.com/maps?q=60.1282,18.6435&output=embed"
+},
+{
+  name: "Switzerland",
+  capital: "Bern",
+  facts: ["Famous for Alps and skiing", "Known for chocolate and watches", "Neutral country in wars"],
+  history: "Switzerland formed as a confederation in 1291 when several regions united for defense. It remained neutral in many European conflicts and became known for diplomacy and international organizations.",
+  map: "https://www.google.com/maps?q=46.8182,8.2275&output=embed"
+},
+{
+  name: "Pakistan",
+  capital: "Islamabad",
+  facts: ["Home to K2, the second-highest mountain", "Population over 240 million", "Rich cultural heritage"],
+  history: "Pakistan was created in 1947 after the partition of British India. The country was formed as a homeland for Muslims in South Asia and has since developed a unique cultural and political identity.",
+  map: "https://www.google.com/maps?q=30.3753,69.3451&output=embed"
+},
+{
+  name: "Peru",
+  capital: "Lima",
+  facts: ["Home to Machu Picchu", "Ancient Inca civilization", "Diverse geography including Amazon rainforest"],
+  history: "Peru was the center of the Inca Empire before Spanish conquest in the 16th century. It gained independence from Spain in 1821 and today is known for its cultural heritage and natural landscapes.",
+  map: "https://www.google.com/maps?q=-9.1900,-75.0152&output=embed"
+},
+{
+  name: "Malaysia",
+  capital: "Kuala Lumpur",
+  facts: ["Located in Southeast Asia", "Famous for Petronas Twin Towers", "Multicultural society"],
+  history: "Malaysia has a long history of trade due to its strategic location along major sea routes. It was colonized by Portugal, the Netherlands, and later Britain before gaining independence in 1957.",
+  map: "https://www.google.com/maps?q=4.2105,101.9758&output=embed"
+},
+{
+  name: "Singapore",
+  capital: "Singapore",
+  facts: ["Small island city-state", "One of the world's largest financial centers", "Very clean and modern city"],
+  history: "Singapore was an important trading port founded by the British in 1819. It became independent from Malaysia in 1965 and rapidly developed into a global economic hub.",
+  map: "https://www.google.com/maps?q=1.3521,103.8198&output=embed"
+},
+{
+  name: "Bangladesh",
+  capital: "Dhaka",
+  facts: ["Very high population density", "Major producer of garments", "Located in South Asia"],
+  history: "Bangladesh was part of British India and later Pakistan. After a war of independence in 1971, Bangladesh became an independent nation.",
+  map: "https://www.google.com/maps?q=23.6850,90.3563&output=embed"
+},
+{
+  name: "Nepal",
+  capital: "Kathmandu",
+  facts: ["Home to Mount Everest", "Located in the Himalayas", "Rich cultural traditions"],
+  history: "Nepal has a long history of kingdoms and was unified in the 18th century by King Prithvi Narayan Shah. It later became a federal democratic republic in 2008.",
+  map: "https://www.google.com/maps?q=28.3949,84.1240&output=embed"
+},
+{
+  name: "Sri Lanka",
+  capital: "Sri Jayawardenepura Kotte",
+  facts: ["Island nation in South Asia", "Famous for tea production", "Rich Buddhist heritage"],
+  history: "Sri Lanka has ancient civilizations dating back thousands of years. It was colonized by the Portuguese, Dutch, and British before gaining independence in 1948.",
+  map: "https://www.google.com/maps?q=7.8731,80.7718&output=embed"
+},
+{
+  name: "Finland",
+  capital: "Helsinki",
+  facts: ["Known for education system", "Thousands of lakes", "Northern Lights visible in the north"],
+  history: "Finland was ruled by Sweden and later Russia before gaining independence in 1917. Today it is known for high quality of life and strong education.",
+  map: "https://www.google.com/maps?q=61.9241,25.7482&output=embed"
+},
+{
+  name: "Denmark",
+  capital: "Copenhagen",
+  facts: ["Home of LEGO", "Consistently ranks among happiest countries", "Strong maritime history"],
+  history: "Denmark was home to Viking explorers in the early medieval period. It later developed into a constitutional monarchy and modern European nation.",
+  map: "https://www.google.com/maps?q=56.2639,9.5018&output=embed"
+},
+{
+  name: "Poland",
+  capital: "Warsaw",
+  facts: ["Located in Central Europe", "Rich cultural history", "Large agricultural sector"],
+  history: "Poland was a powerful kingdom in medieval Europe. It disappeared from the map for over a century after being partitioned by neighbors but regained independence in 1918.",
+  map: "https://www.google.com/maps?q=51.9194,19.1451&output=embed"
+},
+{
+  name: "Ukraine",
+  capital: "Kyiv",
+  facts: ["Largest country entirely in Europe", "Fertile agricultural land", "Rich cultural traditions"],
+  history: "Ukraine's history traces back to the medieval state of Kievan Rus. It later came under different empires before becoming independent in 1991 after the Soviet Union collapsed.",
+  map: "https://www.google.com/maps?q=48.3794,31.1656&output=embed"
+},
+{
+  name: "Portugal",
+  capital: "Lisbon",
+  facts: ["Famous explorers during Age of Discovery", "Portuguese is spoken worldwide", "Beautiful Atlantic coastline"],
+  history: "Portugal was a major maritime power during the 15th and 16th centuries, establishing trade routes and colonies around the world. Today it is a democratic republic.",
+  map: "https://www.google.com/maps?q=39.3999,-8.2245&output=embed"
+},
+{
+  name: "Colombia",
+  capital: "Bogotá",
+  facts: ["Rich biodiversity", "Famous for coffee", "Located in South America"],
+  history: "Colombia was home to indigenous cultures before Spanish colonization. It gained independence in 1810 and later became a republic.",
+  map: "https://www.google.com/maps?q=4.5709,-74.2973&output=embed"
+},
+{
+  name: "Venezuela",
+  capital: "Caracas",
+  facts: ["Home to Angel Falls, the world's tallest waterfall", "Rich oil reserves", "Located in northern South America"],
+  history: "Venezuela was colonized by Spain and gained independence in 1811 under the leadership of Simón Bolívar.",
+  map: "https://www.google.com/maps?q=6.4238,-66.5897&output=embed"
+},
+{
+  name: "Kenya",
+  capital: "Nairobi",
+  facts: ["Famous for wildlife safaris", "Located in East Africa", "Home to the Great Rift Valley"],
+  history: "Kenya was inhabited by various ethnic groups before British colonization. It gained independence from Britain in 1963.",
+  map: "https://www.google.com/maps?q=-0.0236,37.9062&output=embed"
+},
+{
+  name: "Nigeria",
+  capital: "Abuja",
+  facts: ["Most populous country in Africa", "Rich cultural diversity", "Large oil producer"],
+  history: "Nigeria was formed through British colonial rule and gained independence in 1960. It is now one of Africa's largest economies.",
+  map: "https://www.google.com/maps?q=9.0820,8.6753&output=embed"
+},
+{
+  name: "Morocco",
+  capital: "Rabat",
+  facts: ["Located in North Africa", "Known for desert landscapes and markets", "Close to Europe across the Strait of Gibraltar"],
+  history: "Morocco has a long history of Berber kingdoms and later Islamic dynasties. It became a French protectorate before gaining independence in 1956.",
+  map: "https://www.google.com/maps?q=31.7917,-7.0926&output=embed"
+},
+{
+  name: "Austria",
+  capital: "Vienna",
+  facts: ["Located in Central Europe", "Famous for classical music and composers", "Beautiful Alpine landscapes"],
+  history: "Austria was once the center of the powerful Habsburg Empire. After World War I, the empire dissolved and Austria became a republic. Today it is a prosperous European country known for culture and history.",
+  map: "https://www.google.com/maps?q=47.5162,14.5501&output=embed"
+},
+{
+  name: "Belgium",
+  capital: "Brussels",
+  facts: ["Headquarters of the European Union", "Famous for chocolate and waffles", "Three official languages"],
+  history: "Belgium gained independence from the Netherlands in 1830. It later became an important industrial nation and today hosts major European institutions.",
+  map: "https://www.google.com/maps?q=50.5039,4.4699&output=embed"
+},
+{
+  name: "Czech Republic",
+  capital: "Prague",
+  facts: ["Prague has one of Europe's most beautiful old towns", "Known for castles and architecture", "Strong industrial economy"],
+  history: "The Czech lands were once part of the Austro-Hungarian Empire. After World War I they became part of Czechoslovakia. In 1993, the country peacefully split and formed the Czech Republic.",
+  map: "https://www.google.com/maps?q=49.8175,15.4730&output=embed"
+},
+{
+  name: "Hungary",
+  capital: "Budapest",
+  facts: ["Budapest is divided by the Danube River", "Famous for thermal baths", "Rich musical and cultural traditions"],
+  history: "Hungary was founded in the 9th century by the Magyars. It later became part of the Austro-Hungarian Empire before becoming an independent republic in the 20th century.",
+  map: "https://www.google.com/maps?q=47.1625,19.5033&output=embed"
+},
+{
+  name: "Romania",
+  capital: "Bucharest",
+  facts: ["Home of the Carpathian Mountains", "Famous for Dracula legend", "Rich medieval history"],
+  history: "Romania formed from the union of several principalities in the 19th century. It became a kingdom and later a republic. Today it is a member of the European Union.",
+  map: "https://www.google.com/maps?q=45.9432,24.9668&output=embed"
+},
+{
+  name: "Ghana",
+  capital: "Accra",
+  facts: ["First African country to gain independence from colonial rule in 1957", "Rich gold resources", "Known for vibrant culture and music"],
+  history: "Ghana was once home to powerful kingdoms like the Ashanti Empire. It was colonized by Britain and later became the first sub-Saharan African nation to gain independence.",
+  map: "https://www.google.com/maps?q=7.9465,-1.0232&output=embed"
+},
+{
+  name: "Ethiopia",
+  capital: "Addis Ababa",
+  facts: ["One of the oldest countries in the world", "Never fully colonized by European powers", "Home of the African Union headquarters"],
+  history: "Ethiopia has a long history dating back thousands of years, including the ancient Kingdom of Aksum. It remained independent for most of its history despite colonial pressures.",
+  map: "https://www.google.com/maps?q=9.1450,40.4897&output=embed"
+},
+{
+  name: "Tanzania",
+  capital: "Dodoma",
+  facts: ["Home to Mount Kilimanjaro", "Serengeti National Park is famous for wildlife migration", "Located in East Africa"],
+  history: "Tanzania was formed from the union of Tanganyika and Zanzibar in 1964. It has rich cultural diversity and important natural reserves.",
+  map: "https://www.google.com/maps?q=-6.3690,34.8888&output=embed"
+},
+{
+  name: "Cambodia",
+  capital: "Phnom Penh",
+  facts: ["Home to Angkor Wat temple complex", "Located in Southeast Asia", "Rich Khmer culture"],
+  history: "Cambodia was once the center of the powerful Khmer Empire which built Angkor Wat. After colonial rule and conflict in the 20th century, Cambodia became a constitutional monarchy.",
+  map: "https://www.google.com/maps?q=12.5657,104.9910&output=embed"
+},
+{
+  name: "Mongolia",
+  capital: "Ulaanbaatar",
+  facts: ["One of the least densely populated countries", "Genghis Khan founded the Mongol Empire", "Large grassland steppes"],
+  history: "Mongolia was the center of the Mongol Empire in the 13th century under Genghis Khan. It later came under Chinese influence before becoming an independent nation in the 20th century.",
+  map: "https://www.google.com/maps?q=46.8625,103.8467&output=embed"
+},
+{
+  name: "Qatar",
+  capital: "Doha",
+  facts: ["Small but very wealthy country", "Major natural gas exporter", "Hosted the 2022 FIFA World Cup"],
+  history: "Qatar was historically inhabited by Arab tribes and was influenced by regional trade and pearling industries. It became a British protectorate in the 19th century and gained full independence in 1971. Today it is one of the richest countries per capita in the world.",
+  map: "https://www.google.com/maps?q=25.3548,51.1839&output=embed"
+},
+{
+  name: "United Arab Emirates",
+  capital: "Abu Dhabi",
+  facts: ["Famous for Dubai and its skyscrapers", "Major oil producer", "Burj Khalifa is the tallest building in the world"],
+  history: "The UAE was historically made up of tribal communities along the Persian Gulf. It became a British protectorate in the 19th century. In 1971, seven emirates united to form the United Arab Emirates.",
+  map: "https://www.google.com/maps?q=23.4241,53.8478&output=embed"
+},
+{
+  name: "Algeria",
+  capital: "Algiers",
+  facts: ["Largest country in Africa", "Most of the land is Sahara Desert", "Rich oil and gas resources"],
+  history: "Algeria was home to ancient Berber civilizations and later became part of the Roman Empire. It was colonized by France in 1830 and gained independence in 1962.",
+  map: "https://www.google.com/maps?q=28.0339,1.6596&output=embed"
+},
+{
+  name: "Tunisia",
+  capital: "Tunis",
+  facts: ["Home of ancient Carthage", "Mediterranean coastline", "Rich Roman ruins"],
+  history: "Tunisia was once the center of the Carthaginian Empire before becoming part of the Roman Empire. It later came under Ottoman and French control before gaining independence in 1956.",
+  map: "https://www.google.com/maps?q=33.8869,9.5375&output=embed"
+},
+{
+  name: "Libya",
+  capital: "Tripoli",
+  facts: ["Located in North Africa", "Large oil reserves", "Mostly desert"],
+  history: "Libya was influenced by Phoenician, Greek, and Roman civilizations. It later became part of the Ottoman Empire and was colonized by Italy before gaining independence in 1951.",
+  map: "https://www.google.com/maps?q=26.3351,17.2283&output=embed"
+},
+{
+  name: "Sudan",
+  capital: "Khartoum",
+  facts: ["Located along the Nile River", "Rich cultural heritage", "One of the largest countries in Africa"],
+  history: "Sudan was home to ancient Nubian kingdoms that interacted with Egypt. It later came under British-Egyptian rule before gaining independence in 1956.",
+  map: "https://www.google.com/maps?q=12.8628,30.2176&output=embed"
+},
+{
+  name: "Uganda",
+  capital: "Kampala",
+  facts: ["Located in East Africa", "Source of the Nile River", "Rich wildlife and national parks"],
+  history: "Uganda was home to several powerful kingdoms before becoming a British protectorate. It gained independence in 1962.",
+  map: "https://www.google.com/maps?q=1.3733,32.2903&output=embed"
+},
+{
+  name: "Zimbabwe",
+  capital: "Harare",
+  facts: ["Home to Victoria Falls", "Ancient Great Zimbabwe ruins", "Rich wildlife"],
+  history: "Zimbabwe was once home to the Kingdom of Great Zimbabwe. It later became a British colony known as Rhodesia before gaining independence in 1980.",
+  map: "https://www.google.com/maps?q=-19.0154,29.1549&output=embed"
+},
+{
+  name: "Botswana",
+  capital: "Gaborone",
+  facts: ["Stable democracy in Africa", "Large diamond industry", "Home to the Okavango Delta"],
+  history: "Botswana was formerly the British protectorate of Bechuanaland. It gained independence peacefully in 1966.",
+  map: "https://www.google.com/maps?q=-22.3285,24.6849&output=embed"
+},
+{
+  name: "Namibia",
+  capital: "Windhoek",
+  facts: ["Home to the Namib Desert", "Low population density", "Rich wildlife"],
+  history: "Namibia was colonized by Germany and later administered by South Africa. It gained independence in 1990.",
+  map: "https://www.google.com/maps?q=-22.9576,18.4904&output=embed"
+},
+{
+  name: "Madagascar",
+  capital: "Antananarivo",
+  facts: ["Fourth largest island in the world", "Unique wildlife like lemurs", "Located in the Indian Ocean"],
+  history: "Madagascar developed unique ecosystems due to its isolation. It was later colonized by France before gaining independence in 1960.",
+  map: "https://www.google.com/maps?q=-18.7669,46.8691&output=embed"
+},
+{
+  name: "Bolivia",
+  capital: "Sucre",
+  facts: ["Landlocked country in South America", "Home to part of the Amazon rainforest", "Salar de Uyuni is the world's largest salt flat"],
+  history: "Bolivia was part of the Inca Empire before Spanish conquest. It gained independence in 1825 and was named after Simón Bolívar.",
+  map: "https://www.google.com/maps?q=-16.2902,-63.5887&output=embed"
+},
+{
+  name: "Paraguay",
+  capital: "Asunción",
+  facts: ["Landlocked South American country", "Two official languages", "Rich indigenous culture"],
+  history: "Paraguay gained independence from Spain in 1811 and developed a unique bilingual culture combining Spanish and Guarani.",
+  map: "https://www.google.com/maps?q=-23.4425,-58.4438&output=embed"
+},
+{
+  name: "Uruguay",
+  capital: "Montevideo",
+  facts: ["Small South American country", "Strong democratic institutions", "Known for football culture"],
+  history: "Uruguay was once contested by Spain and Portugal before gaining independence in 1828.",
+  map: "https://www.google.com/maps?q=-32.5228,-55.7658&output=embed"
+},
+{
+  name: "Costa Rica",
+  capital: "San José",
+  facts: ["No standing army", "Rich biodiversity", "Popular eco-tourism destination"],
+  history: "Costa Rica was part of the Spanish Empire before gaining independence in 1821 and later developing a stable democracy.",
+  map: "https://www.google.com/maps?q=9.7489,-83.7534&output=embed"
+},
+{
+  name: "Panama",
+  capital: "Panama City",
+  facts: ["Home to the Panama Canal", "Connects North and South America", "Major shipping hub"],
+  history: "Panama was part of Colombia before becoming independent in 1903 with support from the United States during the construction of the Panama Canal.",
+  map: "https://www.google.com/maps?q=8.5380,-80.7821&output=embed"
+},
+{
+  name: "Cuba",
+  capital: "Havana",
+  facts: ["Largest island in the Caribbean", "Famous for music and cigars", "Tropical climate"],
+  history: "Cuba was a Spanish colony until 1898. It later experienced the Cuban Revolution in 1959 led by Fidel Castro.",
+  map: "https://www.google.com/maps?q=21.5218,-77.7812&output=embed"
+},
+{
+  name: "Dominican Republic",
+  capital: "Santo Domingo",
+  facts: ["Located on the island of Hispaniola", "Popular tourist destination", "Beautiful beaches"],
+  history: "The Dominican Republic gained independence from Haiti in 1844 and developed into one of the Caribbean's major tourism economies.",
+  map: "https://www.google.com/maps?q=18.7357,-70.1627&output=embed"
+},
+{
+  name: "Jamaica",
+  capital: "Kingston",
+  facts: ["Birthplace of reggae music", "Famous for Usain Bolt", "Beautiful Caribbean beaches"],
+  history: "Jamaica was colonized by Spain and later Britain before gaining independence in 1962.",
+  map: "https://www.google.com/maps?q=18.1096,-77.2975&output=embed"
+},
+{
+  name: "Haiti",
+  capital: "Port-au-Prince",
+  facts: ["First Black republic in the world", "Located on Hispaniola island", "Rich cultural history"],
+  history: "Haiti gained independence from France in 1804 after a successful slave revolution, becoming the first independent nation in Latin America.",
+  map: "https://www.google.com/maps?q=18.9712,-72.2852&output=embed"
+},
+{
+  name: "Laos",
+  capital: "Vientiane",
+  facts: ["Landlocked country in Southeast Asia", "Rich Buddhist culture", "Mountainous landscape"],
+  history: "Laos was once part of the Kingdom of Lan Xang and later became part of French Indochina before gaining independence in 1953.",
+  map: "https://www.google.com/maps?q=19.8563,102.4955&output=embed"
+},
+{
+  name: "Myanmar",
+  capital: "Naypyidaw",
+  facts: ["Known for golden pagodas", "Located in Southeast Asia", "Rich cultural traditions"],
+  history: "Myanmar, formerly Burma, was home to powerful kingdoms before becoming a British colony. It gained independence in 1948.",
+  map: "https://www.google.com/maps?q=21.9162,95.9560&output=embed"
+},
+{
+  name: "Afghanistan",
+  capital: "Kabul",
+  facts: ["Landlocked country in Central Asia", "Mountainous terrain", "Ancient trade routes"],
+  history: "Afghanistan has been a crossroads of civilizations including the Persian, Greek, and Mongol empires. It became an independent kingdom in the 18th century.",
+  map: "https://www.google.com/maps?q=33.9391,67.7100&output=embed"
+},
+{
+  name: "Armenia",
+  capital: "Yerevan",
+  facts: ["One of the world's oldest Christian nations", "Mountainous landscape", "Rich ancient culture"],
+  history: "Armenia was one of the first countries to adopt Christianity as a state religion in 301 AD and has a long history of kingdoms and cultural heritage.",
+  map: "https://www.google.com/maps?q=40.0691,45.0382&output=embed"
+},
+{
+  name: "Azerbaijan",
+  capital: "Baku",
+  facts: ["Located between Europe and Asia", "Rich oil resources", "Caspian Sea coastline"],
+  history: "Azerbaijan was influenced by Persian, Turkish, and Russian empires before gaining independence from the Soviet Union in 1991.",
+  map: "https://www.google.com/maps?q=40.1431,47.5769&output=embed"
+},
+{
+  name: "Bahrain",
+  capital: "Manama",
+  facts: ["Island nation in the Persian Gulf", "Major financial hub", "Known for pearl diving history"],
+  history: "Bahrain has been an important trading center for thousands of years and gained independence from Britain in 1971.",
+  map: "https://www.google.com/maps?q=25.9304,50.6378&output=embed"
+},
+{
+  name: "Belarus",
+  capital: "Minsk",
+  facts: ["Landlocked country in Eastern Europe", "Large forests and lakes", "Rich Soviet history"],
+  history: "Belarus was part of the Soviet Union before becoming an independent country in 1991.",
+  map: "https://www.google.com/maps?q=53.7098,27.9534&output=embed"
+},
+{
+  name: "Bulgaria",
+  capital: "Sofia",
+  facts: ["Located in Southeast Europe", "Rich folklore traditions", "Ancient Thracian history"],
+  history: "Bulgaria was once a powerful medieval empire before becoming part of the Ottoman Empire. It gained independence in 1908.",
+  map: "https://www.google.com/maps?q=42.7339,25.4858&output=embed"
+},
+{
+  name: "Croatia",
+  capital: "Zagreb",
+  facts: ["Beautiful Adriatic coastline", "Many historic towns", "Popular tourist destination"],
+  history: "Croatia was part of Yugoslavia before declaring independence in 1991.",
+  map: "https://www.google.com/maps?q=45.1000,15.2000&output=embed"
+},
+{
+  name: "Estonia",
+  capital: "Tallinn",
+  facts: ["Highly digital society", "Baltic Sea coastline", "Beautiful medieval cities"],
+  history: "Estonia was ruled by various powers including Sweden and Russia before gaining independence in 1918 and again in 1991.",
+  map: "https://www.google.com/maps?q=58.5953,25.0136&output=embed"
+},
+{
+  name: "Georgia",
+  capital: "Tbilisi",
+  facts: ["Located between Europe and Asia", "Ancient wine culture", "Mountain landscapes"],
+  history: "Georgia has ancient kingdoms dating back thousands of years and gained independence from the Soviet Union in 1991.",
+  map: "https://www.google.com/maps?q=42.3154,43.3569&output=embed"
+},
+{
+  name: "Guatemala",
+  capital: "Guatemala City",
+  facts: ["Home to ancient Maya ruins", "Volcanoes and rainforests", "Rich indigenous culture"],
+  history: "Guatemala was a center of the Maya civilization before Spanish conquest. It gained independence from Spain in 1821.",
+  map: "https://www.google.com/maps?q=15.7835,-90.2308&output=embed"
+},
+{
+  name: "Honduras",
+  capital: "Tegucigalpa",
+  facts: ["Central American country", "Rich biodiversity", "Ancient Maya sites"],
+  history: "Honduras was part of the Spanish Empire and gained independence in 1821.",
+  map: "https://www.google.com/maps?q=15.2000,-86.2419&output=embed"
+},
+{
+  name: "Iraq",
+  capital: "Baghdad",
+  facts: ["Home of ancient Mesopotamia", "Tigris and Euphrates rivers", "Cradle of civilization"],
+  history: "Iraq was home to some of the earliest civilizations including the Sumerians and Babylonians.",
+  map: "https://www.google.com/maps?q=33.2232,43.6793&output=embed"
+},
+{
+  name: "Jordan",
+  capital: "Amman",
+  facts: ["Home to Petra", "Located in the Middle East", "Rich ancient history"],
+  history: "Jordan was part of the Ottoman Empire before becoming an independent kingdom in 1946.",
+  map: "https://www.google.com/maps?q=30.5852,36.2384&output=embed"
+},
+{
+  name: "Kazakhstan",
+  capital: "Astana",
+  facts: ["Largest landlocked country", "Vast steppes", "Rich natural resources"],
+  history: "Kazakhstan was part of the Soviet Union before gaining independence in 1991.",
+  map: "https://www.google.com/maps?q=48.0196,66.9237&output=embed"
+},
+{
+  name: "Kuwait",
+  capital: "Kuwait City",
+  facts: ["Major oil exporter", "Located on the Persian Gulf", "Small but wealthy country"],
+  history: "Kuwait gained independence from Britain in 1961 and is known for its oil wealth.",
+  map: "https://www.google.com/maps?q=29.3117,47.4818&output=embed"
+},
+{
+  name: "Kyrgyzstan",
+  capital: "Bishkek",
+  facts: ["Mountainous terrain", "Nomadic traditions", "Central Asian country"],
+  history: "Kyrgyzstan was historically part of nomadic empires before becoming part of the Soviet Union and gaining independence in 1991.",
+  map: "https://www.google.com/maps?q=41.2044,74.7661&output=embed"
+},
+{
+  name: "Latvia",
+  capital: "Riga",
+  facts: ["Baltic Sea coastline", "Rich medieval architecture", "Forests cover much of the country"],
+  history: "Latvia gained independence from the Soviet Union in 1991 and is now a member of the European Union.",
+  map: "https://www.google.com/maps?q=56.8796,24.6032&output=embed"
+},
+{
+  name: "Lithuania",
+  capital: "Vilnius",
+  facts: ["Baltic nation", "Rich medieval history", "Beautiful forests"],
+  history: "Lithuania was once part of the Polish-Lithuanian Commonwealth and later regained independence in 1990.",
+  map: "https://www.google.com/maps?q=55.1694,23.8813&output=embed"
+},
+{
+  name: "Luxembourg",
+  capital: "Luxembourg",
+  facts: ["Small European country", "One of the richest nations", "Multilingual population"],
+  history: "Luxembourg has long been a strategic fortress city and is now a founding member of the European Union.",
+  map: "https://www.google.com/maps?q=49.8153,6.1296&output=embed"
+},
+{
+  name: "Maldives",
+  capital: "Malé",
+  facts: ["Island nation in the Indian Ocean", "Popular tourist destination", "Lowest country by elevation"],
+  history: "The Maldives has long been part of Indian Ocean trade routes and gained independence from Britain in 1965.",
+  map: "https://www.google.com/maps?q=3.2028,73.2207&output=embed"
+},
+{
+  name: "Oman",
+  capital: "Muscat",
+  facts: ["Located on the Arabian Peninsula", "Known for desert landscapes and forts", "Major oil exporter"],
+  history: "Oman has a long history of maritime trade and was once a regional empire. It became a sultanate with modern borders in the 20th century.",
+  map: "https://www.google.com/maps?q=21.5126,55.9233&output=embed"
+},
+{
+  name: "Palestine",
+  capital: "Ramallah",
+  facts: ["Located in the Middle East", "Historic and religious significance", "Disputed territories"],
+  history: "Palestine has been inhabited since ancient times and has significant religious importance. Modern political borders emerged in the 20th century.",
+  map: "https://www.google.com/maps?q=31.9522,35.2332&output=embed"
+},
+{
+  name: "Oman",
+  capital: "Muscat",
+  facts: ["Arabian Peninsula country", "Known for deserts and coastline", "Rich maritime history"],
+  history: "Oman has historically been a maritime power in the Indian Ocean. It became a modern sultanate in the 20th century.",
+  map: "https://www.google.com/maps?q=21.5126,55.9233&output=embed"
+},
+{
+  name: "Brunei",
+  capital: "Bandar Seri Begawan",
+  facts: ["Small Southeast Asian country", "Rich oil reserves", "Highly developed nation"],
+  history: "Brunei was a powerful sultanate in Southeast Asia and became a British protectorate. It gained full independence in 1984.",
+  map: "https://www.google.com/maps?q=4.5353,114.7277&output=embed"
+},
+{
+  name: "Eswatini",
+  capital: "Mbabane",
+  facts: ["Small landlocked country in Southern Africa", "Known for traditional culture", "Mountainous terrain"],
+  history: "Eswatini, formerly Swaziland, maintained independence during colonial times and became a monarchy. It was renamed Eswatini in 2018.",
+  map: "https://www.google.com/maps?q=-26.5225,31.4659&output=embed"
+},
+{
+  name: "Fiji",
+  capital: "Suva",
+  facts: ["Island nation in the South Pacific", "Famous for coral reefs and tropical islands", "Multicultural population"],
+  history: "Fiji was settled by Austronesian and Melanesian peoples and later became a British colony. It gained independence in 1970.",
+  map: "https://www.google.com/maps?q=-17.7134,178.0650&output=embed"
+},
+{
+  name: "Guyana",
+  capital: "Georgetown",
+  facts: ["Located in South America", "English is the official language", "Tropical rainforests and rivers"],
+  history: "Guyana was colonized by the Dutch and later the British. It gained independence in 1966 and is a member of the Commonwealth.",
+  map: "https://www.google.com/maps?q=4.8604,-58.9302&output=embed"
+},
+{
+  name: "Suriname",
+  capital: "Paramaribo",
+  facts: ["Small country in South America", "Dutch is official language", "Amazon rainforest covers most of the country"],
+  history: "Suriname was a Dutch colony and became independent in 1975. It has a multicultural population with indigenous and immigrant communities.",
+  map: "https://www.google.com/maps?q=3.9193,-56.0278&output=embed"
+},
+{
+  name: "Belize",
+  capital: "Belmopan",
+  facts: ["English-speaking country in Central America", "Home to Mayan ruins", "Barrier reef along the coast"],
+  history: "Belize was a British colony known as British Honduras before gaining independence in 1981.",
+  map: "https://www.google.com/maps?q=17.1899,-88.4976&output=embed"
+},
+{
+  name: "Vanuatu",
+  capital: "Port Vila",
+  facts: ["Island nation in the South Pacific", "Volcanic islands", "Rich Melanesian culture"],
+  history: "Vanuatu was jointly ruled by France and Britain before gaining independence in 1980.",
+  map: "https://www.google.com/maps?q=-15.3767,166.9592&output=embed"
+},
+{
+  name: "Samoa",
+  capital: "Apia",
+  facts: ["Island country in the South Pacific", "Traditional Polynesian culture", "Volcanic islands and coral reefs"],
+  history: "Samoa was colonized by Germany and later New Zealand. It gained independence in 1962.",
+  map: "https://www.google.com/maps?q=-13.7590,-172.1046&output=embed"
+},
+{
+  name: "Kiribati",
+  capital: "South Tarawa",
+  facts: ["Island nation in the central Pacific", "Low-lying atolls", "Climate change impacts are severe"],
+  history: "Kiribati was a British colony before gaining independence in 1979.",
+  map: "https://www.google.com/maps?q=-3.3704,-168.7340&output=embed"
+},
+{
+  name: "Tonga",
+  capital: "Nukuʻalofa",
+  facts: ["South Pacific island kingdom", "Known for traditional monarchy", "Beautiful beaches"],
+  history: "Tonga was never fully colonized and maintained independence while engaging with European powers. It became a modern constitutional monarchy in the 20th century.",
+  map: "https://www.google.com/maps?q=-21.1790,-175.1982&output=embed"
+},
+{
+  name: "Micronesia",
+  capital: "Palikir",
+  facts: ["Island country in the Pacific Ocean", "Thousands of small islands", "Diverse marine life"],
+  history: "Micronesia was part of the Trust Territory of the Pacific Islands administered by the U.S. It became independent as the Federated States of Micronesia in 1986.",
+  map: "https://www.google.com/maps?q=7.4256,150.5508&output=embed"
+},
+{
+  name: "Marshall Islands",
+  capital: "Majuro",
+  facts: ["Island country in the Pacific", "Known for Bikini Atoll", "Rising sea levels threaten the islands"],
+  history: "The Marshall Islands were a German colony, later administered by the U.S. as part of the Trust Territory of the Pacific Islands. They became independent in 1986.",
+  map: "https://www.google.com/maps?q=7.1315,171.1845&output=embed"
+},
+{
+  name: "Palau",
+  capital: "Ngerulmud",
+  facts: ["Island nation in the Pacific Ocean", "Famous for marine biodiversity", "Coral reefs and tourism"],
+  history: "Palau was part of the Trust Territory of the Pacific Islands under U.S. administration and became independent in 1994.",
+  map: "https://www.google.com/maps?q=7.5149,134.5825&output=embed"
+},
+{
+  name: "Saint Kitts and Nevis",
+  capital: "Basseterre",
+  facts: ["Small island country in the Caribbean", "Volcanic islands", "Tourism-based economy"],
+  history: "Saint Kitts and Nevis were colonized by the British and gained independence in 1983.",
+  map: "https://www.google.com/maps?q=17.3578,-62.782998&output=embed"
+},
+{
+  name: "Antigua and Barbuda",
+  capital: "Saint John's",
+  facts: ["Caribbean island nation", "Known for beaches and tourism", "Twin-island state"],
+  history: "Antigua and Barbuda were colonized by Britain and became independent in 1981.",
+  map: "https://www.google.com/maps?q=17.0608,-61.7964&output=embed"
+},
+{
+  name: "Saint Lucia",
+  capital: "Castries",
+  facts: ["Caribbean island nation", "Known for Pitons mountains", "Tourist destination"],
+  history: "Saint Lucia changed hands between the British and French before gaining independence in 1979.",
+  map: "https://www.google.com/maps?q=13.9094,-60.9789&output=embed"
+},
+{
+  name: "Saint Vincent and the Grenadines",
+  capital: "Kingstown",
+  facts: ["Caribbean island nation", "Many small islands", "Tropical climate"],
+  history: "Colonized by the French and British, it gained independence in 1979.",
+  map: "https://www.google.com/maps?q=13.2528,-61.1971&output=embed"
+},
+{
+  name: "Barbados",
+  capital: "Bridgetown",
+  facts: ["Eastern Caribbean island", "Tourism is major economy", "Famous for beaches"],
+  history: "Barbados was a British colony until it became independent in 1966.",
+  map: "https://www.google.com/maps?q=13.1939,-59.5432&output=embed"
+},
+{
+  name: "Grenada",
+  capital: "St. George's",
+  facts: ["Caribbean island nation", "Known as the Spice Isle", "Tourism-based economy"],
+  history: "Grenada was colonized by France and Britain and gained independence in 1974.",
+  map: "https://www.google.com/maps?q=12.1165,-61.6790&output=embed"
+},
+{
+  name: "Dominica",
+  capital: "Roseau",
+  facts: ["Caribbean island nation", "Known for natural hot springs", "Rainforests and rivers"],
+  history: "Dominica was colonized by France and Britain and became independent in 1978.",
+  map: "https://www.google.com/maps?q=15.4150,-61.3710&output=embed"
+},
+{
+  name: "Belize",
+  capital: "Belmopan",
+  facts: ["Central American country", "English is official language", "Barrier reef along coast"],
+  history: "Belize was British Honduras until gaining independence in 1981.",
+  map: "https://www.google.com/maps?q=17.1899,-88.4976&output=embed"
+},
+{
+  name: "Timor-Leste",
+  capital: "Dili",
+  facts: ["Southeast Asian island nation", "Former Portuguese colony", "Gained independence in 2002"],
+  history: "Timor-Leste was colonized by Portugal and later occupied by Indonesia before becoming independent in 2002.",
+  map: "https://www.google.com/maps?q=-8.8742,125.7275&output=embed"
+},
+{
+  name: "Comoros",
+  capital: "Moroni",
+  facts: ["Island nation off the east coast of Africa", "Volcanic islands", "Multicultural population"],
+  history: "Comoros was influenced by African, Arab, and French cultures, gaining independence in 1975.",
+  map: "https://www.google.com/maps?q=-11.6455,43.3333&output=embed"
+},
+{
+  name: "Seychelles",
+  capital: "Victoria",
+  facts: ["Island nation in the Indian Ocean", "Tourism is main industry", "Unique wildlife"],
+  history: "Seychelles was colonized by France and Britain and gained independence in 1976.",
+  map: "https://www.google.com/maps?q=-4.6796,55.4920&output=embed"
+},
+{
+  name: "Mauritius",
+  capital: "Port Louis",
+  facts: ["Island nation in the Indian Ocean", "Famous for beaches and sugarcane", "Multicultural society"],
+  history: "Mauritius was colonized by the Dutch, French, and British before gaining independence in 1968.",
+  map: "https://www.google.com/maps?q=-20.3484,57.5522&output=embed"
+},
+{
+  name: "San Marino",
+  capital: "San Marino",
+  facts: ["One of the world's smallest countries", "Enclave within Italy", "Oldest republic in the world"],
+  history: "San Marino claims to have been founded in 301 AD. It has maintained independence throughout history.",
+  map: "https://www.google.com/maps?q=43.9336,12.4578&output=embed"
+},
+{
+  name: "Monaco",
+  capital: "Monaco",
+  facts: ["Tiny sovereign city-state", "Famous for casinos and Grand Prix", "Wealthy population"],
+  history: "Monaco has been a principality since the 13th century and is a constitutional monarchy today.",
+  map: "https://www.google.com/maps?q=43.7384,7.4246&output=embed"
+},
+{
+  name: "Liechtenstein",
+  capital: "Vaduz",
+  facts: ["Small landlocked country in Europe", "Known for Alps", "High GDP per capita"],
+  history: "Liechtenstein became a principality in 1719 and is a constitutional monarchy.",
+  map: "https://www.google.com/maps?q=47.1416,9.5215&output=embed"
+},
+{
+  name: "Malta",
+  capital: "Valletta",
+  facts: ["Island nation in the Mediterranean", "Famous for historical sites", "Tourism is main industry"],
+  history: "Malta has a long history of occupation by Phoenicians, Romans, Knights of St. John, and British. It became independent in 1964.",
+  map: "https://www.google.com/maps?q=35.9375,14.3754&output=embed"
+},
+{
+  name: "Vatican City",
+  capital: "Vatican City",
+  facts: ["Smallest country in the world", "Headquarters of the Catholic Church", "Located entirely within Rome"],
+  history: "Vatican City became an independent city-state in 1929 and is the spiritual center for Catholics worldwide.",
+  map: "https://www.google.com/maps?q=41.9029,12.4534&output=embed"
+}
+  
+];
+
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalCapital = document.getElementById('modalCapital');
+const modalContent = document.getElementById('modalContent');
+const hotelLink = document.getElementById('hotel-link');
+const btnCountryName = document.getElementById('btn-country-name');
+let activeCountry = null;
+
+function renderCountries() {
+  const list = document.getElementById('country-list');
+  countries.forEach((c, i) => {
+    const card = document.createElement('div');
+    card.className = 'country-card';
+    card.innerHTML = `<h3>${c.name}</h3><p>${c.capital}</p>`;
+    card.onclick = () => openModal(i);
+    list.appendChild(card);
+  });
+  
+}
+
+function openModal(index) {
+  activeCountry = countries[index]; 
+
+  // 2. Select the button
+  const hotelBtn = document.getElementById('hotel-link');
+
+  // 3. Set the click action (Affiliate ID removed)
+  hotelBtn.onclick = function() {
+    const destination = encodeURIComponent(activeCountry.name);
+    const url = `https://www.booking.com/searchresults.html?ss=${destination}`;
+    window.open(url, '_blank');
+  showFacts(); 
+  modal.style.display = 'flex';
+}
+
+function closeModal() { 
+  modal.style.display = 'none'; 
+}
+
+function showFacts() {
+  document.getElementById('modalContent').innerHTML = `<ul>${activeCountry.facts.map(f => `<li>${f}</li>`).join('')}</ul>`;
+}
+
+function showHistory() {
+  document.getElementById('modalContent').innerHTML = `<p>${activeCountry.history}</p>`;
+}
+
+
+  showFacts();
+  modal.style.display = 'flex';
+}
+
+function closeModal() { modal.style.display = 'none'; }
+
+function showFacts() {
+  modalContent.innerHTML = `<ul>${activeCountry.facts.map(f => `<li>${f}</li>`).join('')}</ul>`;
+}
+
+function showHistory() {
+  modalContent.innerHTML = `<p>${activeCountry.history}</p>`;
+}
+function showMap() {
+  modalContent.innerHTML = `
+    <iframe 
+      src="${activeCountry.map}" 
+      width="100%" 
+      height="350" 
+      style="border:0; border-radius:12px;" 
+      allowfullscreen 
+      loading="lazy">
+    </iframe>
+  `;
+}
+function searchCountry() {
+  const value = document.getElementById("search").value.toLowerCase();
+  const cards = document.querySelectorAll(".country-card");
+
+  cards.forEach(card => {
+    const name = card.innerText.toLowerCase();
+    card.style.display = name.includes(value) ? "block" : "none";
+  });
+}
+// Close on outside click
+window.onclick = (e) => { if(e.target == modal) closeModal(); }
+
+renderCountries();
+
+
+let score = 0;
+let streak = 0;
+let currentQuestion = 0;
+let totalQuestions = 10;
+let timer;
+let timeLeft = 10;
+let currentCountry = null;
+// Start Quiz
+function startQuiz() {
+  score = 0;
+  streak = 0;
+  currentQuestion = 0;
+  nextQuestion();
+}
+
+// Next Question
+function nextQuestion() {
+  if (currentQuestion >= totalQuestions) {
+    endQuiz();
+    return;
+  }
+
+  currentQuestion++;
+  timeLeft = 10;
+
+  currentCountry = countries[Math.floor(Math.random() * countries.length)];
+
+  const options = generateOptions(currentCountry.capital);
+
+  const answer = prompt(
+` Question ${currentQuestion}/${totalQuestions}
+
+What is the capital of ${currentCountry.name}?
+
+A. ${options[0]}
+B. ${options[1]}
+C. ${options[2]}
+D. ${options[3]}
+
+(You have 10 seconds)`
+  );
+
+  if (!answer) return;
+
+  checkAnswer(answer.toUpperCase(), options);
+}
+
+// Generate Options
+function generateOptions(correct) {
+  let options = [correct];
+
+  while (options.length < 4) {
+    const random = countries[Math.floor(Math.random() * countries.length)].capital;
+    if (!options.includes(random)) {
+      options.push(random);
+    }
+  }
+
+  return shuffle(options);
+}
+
+// Shuffle
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+// Check Answer
+function checkAnswer(answer, options) {
+  // Fix input
+  answer = answer.trim().toUpperCase(); 
+
+  const letters = ["A", "B", "C", "D"];
+  const correctIndex = options.indexOf(currentCountry.capital);
+
+  if (letters[correctIndex] === answer) {
+    score++;
+    streak++;
+    alert(` Correct!\nStreak: ${streak}\nScore: ${score}`);
+  } else {
+    streak = 0;
+    alert(` Wrong!\nCorrect: ${currentCountry.capital}\nStreak reset!\nScore: ${score}`);
+  }
+
+  nextQuestion();
+}
+function endQuiz() {
+  saveScore();
+
+  alert(` Quiz Finished!\nFinal Score: ${score}/${totalQuestions}`);
+
+  shareScore();
+}
+
+// Save Leaderboard
+function saveScore() {
+  let name = prompt("Enter your name for leaderboard:");
+  if (!name) name = "Anonymous";
+
+  let scores = JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+  scores.push({ name, score });
+
+  scores.sort((a, b) => b.score - a.score);
+  scores = scores.slice(0, 10);
+
+  localStorage.setItem("leaderboard", JSON.stringify(scores));
+}
+
+// Show Leaderboard
+function showLeaderboard() {
+  let scores = JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+  if (scores.length === 0) {
+    alert("No scores yet!");
+    return;
+  }
+
+  let text = " Leaderboard:\n\n";
+  scores.forEach((s, i) => {
+    text += `${i + 1}. ${s.name} - ${s.score}\n`;
+  });
+
+  alert(text);
+}
+
+// Viral Share
+function shareScore() {
+  const text = ` I scored ${score}/${totalQuestions} on this Country Quiz 🌍\nCan you beat me? 😎`;
+  const url = window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "Country Quiz Challenge",
+      text: text,
+      url: url
+    });
+  } else {
+    navigator.clipboard.writeText(text + " " + url);
+    alert(" Link copied! Share it now!");
+  }
+}
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</body>
+</html>
